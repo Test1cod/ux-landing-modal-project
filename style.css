@@ -1,0 +1,103 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 600px;
+  margin: 4rem auto;
+  text-align: center;
+  padding: 1rem;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  background: #2563eb;
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s ease;
+  z-index: 1000;
+}
+
+.modal-overlay.active {
+  pointer-events: all;
+  opacity: 1;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 380px;
+  position: relative;
+  transform: translateY(30px) scale(.95);
+  transition: transform .35s ease, opacity .35s ease;
+  opacity: 0;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.modal.closing {
+  transform: translateY(20px) scale(.92);
+  opacity: 0;
+}
+
+.close-modal {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  border: none;
+  background: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+
+  .modal {
+    width: 96%;
+    max-width: none;
+    border-radius: 12px;
+    padding: 1.6rem;
+  }
+
+  .modal h2 {
+    font-size: 1.8rem;
+  }
+
+  .modal p {
+    font-size: 1.4rem;
+    line-height: 1.7;
+  }
+
+  .close-modal {
+    font-size: 2.4rem;
+    right: .6rem;
+    top: .6rem;
+  }
+}
